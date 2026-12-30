@@ -23,6 +23,7 @@ My AI product management internship portfolio, documenting hands-on work in user
 | Quest | Focus | Deliverables |
 | --- | --- | --- |
 | 07 | Discovery to launch decision | [Reliability Check end-to-end product case study and opportunity solution tree](advanced/quest-07-discovery-to-launch-decision/) |
+| 08 | 6-month product roadmap | [NexProof roadmap and editable prioritization matrix](advanced/quest-08-six-month-product-roadmap/) |
 
 ## About this portfolio
 
