@@ -1,23 +1,4 @@
-[Task catalogue](../../README.md) &nbsp;›&nbsp; [AI Product](../README.md) &nbsp;›&nbsp; Intermediate
-
-# Prototype and test
-
-**Task 05** &nbsp;·&nbsp; <kbd>&nbsp;Intermediate&nbsp;</kbd> &nbsp; <kbd>&nbsp;200 XP&nbsp;</kbd>
-
-Build a clickable MVP and test it.
-
-## Your Mission
-
-Build a clickable prototype or no-code MVP of your feature and test it with 5 users.
-
-## Win Condition
-
-> A prototype tested with 5 users.
-
-**Activity tags** &nbsp; `design` `research`
----
-
-## My Submission
+# Quest 05 — Prototype and test
 
 ### Product: Reliability Check — Evidence-First AI
 
@@ -50,7 +31,7 @@ The current prototype demonstrates predefined verification outcomes rather than 
 ### Proof of Work
 
 - [Interactive Prototype](https://reliability-check-usability.mehekp1708.chatgpt.site/)
-- [Project Repository](https://github.com/mehek1708/AI-Product-NEXLEVR)
+- [Full seven-page case study (PDF)](NEXLEVR_Quest_05_Reliability_Check_Prototype_and_Usability_Study.pdf)
 
 The complete case study includes the design journey, participant results, technical challenges, implemented solutions, limitations and future development roadmap.
 

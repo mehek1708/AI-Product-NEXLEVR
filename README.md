@@ -15,6 +15,7 @@ My AI product management internship portfolio, documenting hands-on work in user
 | Quest | Focus | Deliverables |
 | --- | --- | --- |
 | 04 | Write a PRD | [Reliability Check product requirements document](intermediate/quest-04-product-requirements-doc/) |
+| 05 | Prototype and test | [Reliability Check prototype and five-user usability study](intermediate/quest-05-prototype-and-test/) |
 
 ## About this portfolio
 
