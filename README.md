@@ -1,2 +1,17 @@
-# AI-Product-NEXLEVR
-AI product management internship portfolio documenting user research, product analysis, and practical projects through NEXLEVR.
+# AI Product (NEXLEVR)
+
+My AI product management internship portfolio, documenting hands-on work in user discovery, product analysis, and practical AI product development.
+
+## Beginner level
+
+| Quest | Focus | Deliverables |
+| --- | --- | --- |
+| 01 | User interviews | [Research findings and problem statement](beginner/quest-01-user-interviews/) |
+| 02 | AI product teardown | Upcoming |
+| 03 | To be unlocked | Upcoming |
+
+## About this portfolio
+
+I'm using this internship to practice identifying real user problems, evaluating AI product opportunities, and communicating findings clearly before jumping into solutions.
+
+Each quest includes its objective, approach, findings, and learnings. This repository contains my own work completed as part of the NEXLEVR AI Product Internship.
