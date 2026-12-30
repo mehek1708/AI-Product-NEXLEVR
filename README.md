@@ -8,7 +8,7 @@ My AI product management internship portfolio, documenting hands-on work in user
 | --- | --- | --- |
 | 01 | User interviews | [Research findings and problem statement](beginner/quest-01-user-interviews/) |
 | 02 | AI product teardown | [ChatGPT teardown and Reliability Check prototype](beginner/quest-02-ai-product-teardown/) |
-| 03 | To be unlocked | Upcoming |
+| 03 | Competitor map | [Eight-tool competitor matrix and market positioning](beginner/quest-03-competitor-map/) |
 
 ## About this portfolio
 
