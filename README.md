@@ -18,6 +18,12 @@ My AI product management internship portfolio, documenting hands-on work in user
 | 05 | Prototype and test | [Reliability Check prototype and five-user usability study](intermediate/quest-05-prototype-and-test/) |
 | 06 | AI feature evaluation plan | [Reliability Check pre-launch evaluation and launch criteria](intermediate/quest-06-ai-feature-evaluation-plan/) |
 
+## Advanced level
+
+| Quest | Focus | Deliverables |
+| --- | --- | --- |
+| 07 | Discovery to launch decision | [Reliability Check end-to-end product case study and opportunity solution tree](advanced/quest-07-discovery-to-launch-decision/) |
+
 ## About this portfolio
 
 I'm using this internship to practice identifying real user problems, evaluating AI product opportunities, and communicating findings clearly before jumping into solutions.
