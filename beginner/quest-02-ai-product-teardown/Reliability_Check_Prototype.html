@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliability Check | Evidence review prototype</title>
+<style>
+:root{--ink:#172b3a;--muted:#526572;--line:#d8e3e6;--paper:#f4f7f8;--teal:#006e68;--teal-light:#e7f4f2;--navy:#122a3a;--good:#176745;--goodbg:#e3f3e9;--bad:#9c392e;--badbg:#fceeea;--warn:#855c14;--warnbg:#fff4df}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:34px 30px 54px} h1,h2,h3,p{margin:0} h1{font-size:clamp(30px,4vw,43px);line-height:1.08;letter-spacing:-1.65px} h2{font-size:20px;line-height:1.25;letter-spacing:-.4px} h3{font-size:15px;line-height:1.4} small{font-size:12px} a{color:var(--teal);text-underline-offset:3px} button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 15px;font-weight:650} button:hover{background:#edf4f3} button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #4da69c;outline-offset:3px}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#005a55}.secondary{border-color:var(--line)}.quiet{padding:6px 11px;font-size:13px} .eyebrow{color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:750}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px} .sub{margin-top:9px;color:var(--muted);max-width:720px;font-size:15px}.tag{border:1px solid #bdd8d4;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;background:var(--teal-light);color:var(--teal);white-space:nowrap}
+.notice{border-left:3px solid var(--teal);background:var(--teal-light);border-radius:4px 9px 9px 4px;padding:13px 16px;margin-bottom:23px;color:#254d4b;font-size:13px;line-height:1.55}
+.workspace{display:grid;grid-template-columns:minmax(330px, .85fr) minmax(390px,1.15fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #122a3a08;overflow:hidden}.panelbody{padding:20px}.paneltitle{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.helper{color:var(--muted);font-size:13px;line-height:1.5;margin-top:7px}.label{display:block;font-weight:700;margin-bottom:8px}.controlrow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:13px} textarea{font:inherit;font-size:14px;width:100%;border:1px solid #b9ccd1;border-radius:8px;min-height:188px;resize:vertical;padding:12px 13px;color:var(--ink);background:#fbfcfd;line-height:1.55}
+.sources{display:grid;gap:10px;margin-top:11px}.source{border:1px solid var(--line);border-radius:8px;padding:11px 12px;display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}.source input{accent-color:var(--teal);width:17px;height:17px;margin-top:3px}.source label{cursor:pointer;font-weight:680;font-size:13px}.source p{font-size:12px;color:var(--muted);margin:4px 0}.source a{font-size:12px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:17px}.metric{border-radius:8px;padding:11px 10px;background:var(--paper);border:1px solid var(--line)}.metric strong{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--muted);font-weight:700}.metric.good strong{color:var(--good)}.metric.bad strong{color:var(--bad)}.metric.warn strong{color:var(--warn)}
+.result{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:11px;font-weight:760;border-radius:6px;letter-spacing:.3px}.supported{background:var(--goodbg);color:var(--good)}.conflicting{background:var(--badbg);color:var(--bad)}.notverified{background:var(--warnbg);color:var(--warn)}.claim{font-size:14px;font-weight:690;margin:8px 0}.evidence{font-size:12.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin-top:8px}.action{font-size:12.5px;margin-top:9px;color:var(--ink)}.resfooter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.empty{border:1px dashed #b9c9ce;border-radius:9px;padding:26px 12px;color:var(--muted);text-align:center}.toast{min-height:18px;font-size:12px;color:var(--teal)} .footer{margin-top:24px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:12px}.divider{border-top:1px solid var(--line);margin:18px 0} .sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:850px){.workspace{grid-template-columns:1fr} header{align-items:flex-start;flex-direction:column;gap:12px}main{padding:24px 18px 40px}}
+@media(max-width:400px){.panelbody{padding:14px}.paneltitle{padding:14px}.summary{gap:5px}.metric{padding:10px 6px}.metric span{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">NEXLEVR · AI Product / Quest 02</p><h1>Reliability Check</h1><p class="sub">Review important claims against selected evidence before using them in business decisions.</p></div><span class="tag">Working prototype</span></header>
+<div class="notice"><strong>Scope:</strong> This local demo uses a small, curated set of OpenAI documentation facts and deterministic matching of recognized statements. It is not a live AI model or general fact-checker. Unrecognized claims are marked not verified; a supported label is not a guarantee of truth.</div>
+<div class="workspace">
+<section class="panel"><div class="paneltitle"><h2>Claims &amp; evidence</h2><button id="sample" class="quiet">Load example</button></div>
+<div class="panelbody"><label class="label" for="claims">Claims to check</label><textarea id="claims" spellcheck="false" aria-describedby="claimHelp"></textarea><p id="claimHelp" class="helper">Enter one factual claim per line (maximum 20). The example uses known statements from the evidence set; you can replace them or change the available sources.</p>
+<div class="divider"></div>
+<h3>Available evidence</h3><p class="helper">Select sources the reviewer is allowed to use.</p><div class="sources" id="sources"></div>
+<div class="controlrow"><button class="primary" id="run">Check key claims</button><button class="secondary" id="clear">Clear</button></div>
+<p class="helper">Checking runs entirely in your browser. No information is sent to a server.</p>
+</div></section>
+<section class="panel"><div class="paneltitle"><h2>Evidence review</h2><span id="reviewLabel" class="helper" aria-live="polite">Ready to check</span></div><div class="panelbody">
+<div class="summary" aria-label="Review results"><div class="metric good"><strong id="supportedCount">0</strong><span>Supported</span></div><div class="metric bad"><strong id="conflictingCount">0</strong><span>Conflicting</span></div><div class="metric warn"><strong id="unknownCount">0</strong><span>Not verified</span></div></div>
+<div id="results"><div class="empty">Run a check to see the evidence, status and recommended next action for each claim.</div></div>
+<div class="controlrow"><button id="download" disabled>Download review (.md)</button><span id="toast" role="status" class="toast"></span></div>
+</div></section>
+</div>
+<footer class="footer"><span>Concept by Mehek · <a href="https://github.com/Nexlevr" target="_blank" rel="noopener">@Nexlevr</a> AI Product Internship</span><span>Evidence catalog: official documentation summaries, reviewed 30 Dec 2026.</span></footer>
+</main>
+<script>
+"use strict";
+const catalog=[
+ {id:"privacy",name:"1. OpenAI business data privacy",url:"https://openai.com/business-data/",summary:"Organization content is excluded from model training by default; an organization may explicitly opt in.",facts:[
+  {supported:["ChatGPT Business workspace data is not used for training by default","Workspace data is not used for training by default","By default, OpenAI does not use ChatGPT Business data to train its models","ChatGPT Business data is excluded from model training by default"],conflicting:["ChatGPT Business workspace data is always used for training by default","ChatGPT Business data is used for training by default","Business data is never used for training even if the organization opts in","Business data is never used for training, even if the organization opts in"],correction:"ChatGPT Business workspace data is not used for training by default.",proof:"The policy distinguishes default exclusion from an organization's explicit opt-in."}
+ ]},
+ {id:"search",name:"2. ChatGPT web search help",url:"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",summary:"Search can return current information and source links, but results and citations may be incomplete, outdated or incorrect.",facts:[
+  {supported:["ChatGPT search citations can be incomplete or incorrect","ChatGPT search results may be outdated or incorrect","ChatGPT search citations can be incorrect"],conflicting:["ChatGPT search citations are always accurate","Every ChatGPT search citation is accurate","ChatGPT web search guarantees correct answers"],correction:"ChatGPT search citations can be incomplete or incorrect.",proof:"The search help article cautions that retrieval and citations may be incomplete, outdated or incorrect."}
+ ]},
+ {id:"research",name:"3. ChatGPT deep research help",url:"https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt",summary:"Deep research outputs include citations or source links; the user can review the planned research.",facts:[
+  {supported:["Deep research outputs include citations or source links","ChatGPT deep research reports include source links","Deep research provides cited reports"],conflicting:["Deep research outputs never include citations or source links","ChatGPT deep research never provides sources"],correction:"Deep research outputs include citations or source links.",proof:"The documentation describes source links or citations in completed research outputs."}
+ ]}
+];
+const samples=[
+ "ChatGPT Business workspace data is not used for training by default.",
+ "Business data is never used for training, even if the organization opts in.",
+ "Every Business workspace has a fixed 30-day retention term.",
+ "ChatGPT search citations are always accurate.",
+ "Deep research outputs include citations or source links."
+];
+const el=id=>document.getElementById(id);
+const normalize=s=>s.normalize("NFKC").toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[.,!?]+$/g,"").replace(/[,]/g,"").replace(/\s+/g," ").trim();
+function classify(claim, enabled){
+ const key=normalize(claim);
+ for (const source of catalog){
+  if(!enabled.includes(source.id))continue;
+  for(const fact of source.facts){
+   if(fact.supported.some(x=>normalize(x)===key))return {claim,status:"Supported",source:source.name,url:source.url,evidence:fact.proof,action:"Retain the claim, including its qualifications. Check the original source before a consequential decision."};
+   if(fact.conflicting.some(x=>normalize(x)===key))return {claim,status:"Conflicting",source:source.name,url:source.url,evidence:fact.proof,action:"Revise the statement and keep its qualifications.",suggestion:fact.correction};
+  }
+ }
+ return {claim,status:"Not verified",source:null,url:null,evidence:"No recognized matching statement in the selected evidence catalog. This is not proof the claim is false.",action:"Check an authoritative source or leave the claim unresolved. The demo does not infer truth from keyword overlap."};
+}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function available(){return Array.from(document.querySelectorAll('#sources input:checked')).map(x=>x.value);}
+function loadSources(){catalog.forEach(src=>{const row=node("div","source");const cb=node("input");cb.type="checkbox";cb.checked=true;cb.id="src-"+src.id;cb.value=src.id;const body=node("div");const lbl=node("label",null,src.name);lbl.htmlFor=cb.id;const summary=node("p",null,src.summary);const a=node("a",null,"Open original documentation");a.href=src.url;a.target="_blank";a.rel="noopener";body.append(lbl,summary,a);row.append(cb,body);el("sources").append(row);cb.addEventListener("change",invalidate);});}
+let latest=[];
+function invalidate(){latest=[];el("reviewLabel").textContent="Inputs changed — check again";el("results").replaceChildren(node("div","empty","Run a check to see updated results."));["supportedCount","conflictingCount","unknownCount"].forEach(id=>el(id).textContent="0");el("download").disabled=true;el("toast").textContent="";}
+function render(list){el("results").replaceChildren();for(const r of list){const card=node("article","result");const key=r.status==="Supported"?"supported":r.status==="Conflicting"?"conflicting":"notverified";card.append(node("span","status "+key,r.status.toUpperCase()),node("p","claim",r.claim),node("p","evidence",r.evidence),node("p","action",r.action));const f=node("div","resfooter");if(r.url){const a=node("a",null,r.source+" ↗");a.href=r.url;a.target="_blank";a.rel="noopener";f.append(a);}
+ if(r.suggestion){const b=node("button","quiet","Use suggested correction");b.addEventListener("click",()=>{const lines=el("claims").value.split("\n");const idx=lines.findIndex(x=>x.trim()===r.claim);if(idx>=0)lines[idx]=r.suggestion;el("claims").value=lines.join("\n");check();});f.append(b);}
+ card.append(f);el("results").append(card);}
+ el("supportedCount").textContent=list.filter(r=>r.status==="Supported").length;el("conflictingCount").textContent=list.filter(r=>r.status==="Conflicting").length;el("unknownCount").textContent=list.filter(r=>r.status==="Not verified").length;el("reviewLabel").textContent=list.length+" claim"+(list.length===1?"":"s")+" reviewed";el("download").disabled=list.length===0;
+}
+function check(){const claims=el("claims").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!claims.length){invalidate();el("reviewLabel").textContent="No claims entered";return;}if(claims.length>20){invalidate();el("reviewLabel").textContent="Please reduce to 20 claims";return;}latest=claims.map(claim=>classify(claim,available()));render(latest);el("toast").textContent="";}
+function loadSample(){el("claims").value=samples.join("\n");document.querySelectorAll("#sources input").forEach(input=>input.checked=true);check();}
+el("sample").addEventListener("click",loadSample);el("run").addEventListener("click",check);el("clear").addEventListener("click",()=>{el("claims").value="";invalidate();el("reviewLabel").textContent="Ready to check";el("claims").focus();});el("claims").addEventListener("input",invalidate);
+el("download").addEventListener("click",()=>{if(!latest.length)return;const report=["# Reliability Check — evidence review","","Prototype output; not a general fact-check or guarantee of accuracy.","Selected sources: "+catalog.filter(s=>available().includes(s.id)).map(s=>s.name).join("; "),...latest.flatMap((r,i)=>["","## "+(i+1)+". "+r.status,"",r.claim,"","- Evidence: "+r.evidence,"- Source: "+(r.url||"No matching selected source"),"- Next action: "+r.action,...(r.suggestion?["- Suggested correction: "+r.suggestion]:[])])].join("\n");const url=URL.createObjectURL(new Blob([report],{type:"text/markdown;charset=utf-8"}));const a=node("a");a.href=url;a.download="reliability-review.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("toast").textContent="Review downloaded.";});
+loadSources(); loadSample();
+</script>
+</body>
+</html>
