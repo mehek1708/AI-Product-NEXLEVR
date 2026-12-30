@@ -16,6 +16,7 @@ My AI product management internship portfolio, documenting hands-on work in user
 | --- | --- | --- |
 | 04 | Write a PRD | [Reliability Check product requirements document](intermediate/quest-04-product-requirements-doc/) |
 | 05 | Prototype and test | [Reliability Check prototype and five-user usability study](intermediate/quest-05-prototype-and-test/) |
+| 06 | AI feature evaluation plan | [Reliability Check pre-launch evaluation and launch criteria](intermediate/quest-06-ai-feature-evaluation-plan/) |
 
 ## About this portfolio
 
