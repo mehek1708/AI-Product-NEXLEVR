@@ -10,6 +10,12 @@ My AI product management internship portfolio, documenting hands-on work in user
 | 02 | AI product teardown | [ChatGPT teardown and Reliability Check prototype](beginner/quest-02-ai-product-teardown/) |
 | 03 | Competitor map | [Eight-tool competitor matrix and market positioning](beginner/quest-03-competitor-map/) |
 
+## Intermediate level
+
+| Quest | Focus | Deliverables |
+| --- | --- | --- |
+| 04 | Write a PRD | [Reliability Check product requirements document](intermediate/quest-04-product-requirements-doc/) |
+
 ## About this portfolio
 
 I'm using this internship to practice identifying real user problems, evaluating AI product opportunities, and communicating findings clearly before jumping into solutions.
