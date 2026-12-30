@@ -1,5 +1,7 @@
 # Quest 01 — User interviews
 
+Completed as part of the AI Product Internship with [@Nexlevr](https://github.com/Nexlevr). [Official task brief](https://github.com/Nexlevr/Internship-Tasks/blob/main/AI_Product/Beginner/Task-01-User-Interviews.md).
+
 ## Objective
 
 Identify everyday frustrations that AI could help address and write a problem statement grounded in user interviews.
