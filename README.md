@@ -1,4 +1,4 @@
-# AI Product (NEXLEVR)
+# *AI Product (NEXLEVR)*
 
 My AI product management internship portfolio, documenting hands-on work in user discovery, product analysis, and practical AI product development.
 
